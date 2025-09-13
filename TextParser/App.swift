@@ -14,7 +14,7 @@ struct App: ParsableCommand {
     // TODO: Flags and options
     
     @Flag(name: .shortAndLong, help: "Show the detected language")
-    var detectLanguage = false
+    var showDetectedLanguage = false
     
     @Flag(name: .shortAndLong, help: "Prints how positive or negative the input is.")
     var sentimentAnalysis = false
@@ -44,11 +44,11 @@ struct App: ParsableCommand {
         // TODO: For fun, figure out how to format the terminal text
         
         let inputString = input.joined(separator: " ")
+        let detectedLanguage = NLLanguageRecognizer.dominantLanguage(for: inputString)
 
-        if detectLanguage {
-            let language = NLLanguageRecognizer.dominantLanguage(for: inputString)
+        if showDetectedLanguage {
             print()
-            print("Detected language: \(language?.rawValue ?? "N/A")")
+            print("Detected language: \(detectedLanguage?.rawValue ?? "N/A")")
         }
         
         if sentimentAnalysis {
@@ -68,7 +68,7 @@ struct App: ParsableCommand {
             print()
             print("Found the following alternatives:")
             for word in lemma {
-                let embeddings = embeddings(for: word)
+                let embeddings = embeddings(for: word, language: detectedLanguage)
                 
                 // Some interesting built-in ways to format strings here
                 print("\t\(word): ", embeddings.formatted(.list(type: .and)))
@@ -87,8 +87,8 @@ struct App: ParsableCommand {
     }
     
     mutating func setDefaultOptions() {
-        if detectLanguage == false && sentimentAnalysis == false && lemmatize == false && alternatives == false && names == false {
-            detectLanguage = true
+        if showDetectedLanguage == false && sentimentAnalysis == false && lemmatize == false && alternatives == false && names == false {
+            showDetectedLanguage = true
             sentimentAnalysis = true
             lemmatize = true
             alternatives = true
@@ -111,9 +111,9 @@ struct App: ParsableCommand {
     }
     
     /// Get "neighboring" words related to a word.
-    func embeddings(for word: String) -> [String] {
+    func embeddings(for word: String, language: NLLanguage? = nil) -> [String] {
         var results = [String]()
-        if let embedding = NLEmbedding.wordEmbedding(for: .english) {
+        if let embedding = NLEmbedding.wordEmbedding(for: language ?? .english) {
             let similarWords = embedding.neighbors(for: word, maximumCount: maximumAlternatives)
             
             for word in similarWords {
@@ -147,6 +147,7 @@ struct App: ParsableCommand {
         return results
     }
     
+    /// Get names of organizations, places, and people.
     func entities(for string: String) -> [String] {
         let tagger = NLTagger(tagSchemes: [.nameType])
         tagger.string = string
