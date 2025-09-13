@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		205823612E7398ED00E0410C /* ArgumentParser in Frameworks */ = {isa = PBXBuildFile; productRef = 205823602E7398ED00E0410C /* ArgumentParser */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXCopyFilesBuildPhase section */
 		205823532E73926500E0410C /* CopyFiles */ = {
 			isa = PBXCopyFilesBuildPhase;
@@ -35,6 +39,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				205823612E7398ED00E0410C /* ArgumentParser in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -77,6 +82,7 @@
 			);
 			name = TextParser;
 			packageProductDependencies = (
+				205823602E7398ED00E0410C /* ArgumentParser */,
 			);
 			productName = TextParser;
 			productReference = 205823552E73926500E0410C /* TextParser */;
@@ -106,6 +112,9 @@
 			);
 			mainGroup = 2058234C2E73926500E0410C;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				2058235F2E7398ED00E0410C /* XCRemoteSwiftPackageReference "swift-argument-parser" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 205823562E73926500E0410C /* Products */;
 			projectDirPath = "";
@@ -293,6 +302,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		2058235F2E7398ED00E0410C /* XCRemoteSwiftPackageReference "swift-argument-parser" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/apple/swift-argument-parser.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.6.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		205823602E7398ED00E0410C /* ArgumentParser */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2058235F2E7398ED00E0410C /* XCRemoteSwiftPackageReference "swift-argument-parser" */;
+			productName = ArgumentParser;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 2058234D2E73926500E0410C /* Project object */;
 }
